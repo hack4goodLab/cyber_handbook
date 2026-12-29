@@ -31,10 +31,10 @@ Con Ruby 3.3 o superior instalado:
     bundle install
     bundle exec jekyll serve
 
-Abrí http://127.0.0.1:4000/Notes_students/
+Abrí http://127.0.0.1:4000/cyber_handbook/
 
 ## Publicarlo
 
-En GitHub, entrá a Settings, Pages y elegí **GitHub Actions** en "Source". Cada cambio en `main` publica el sitio en https://l1maycyberlab-dev.github.io/Notes_students/.
+En GitHub, entrá a Settings, Pages y elegí **GitHub Actions** en "Source". Cada cambio en `main` publica el sitio en https://hack4goodlab.github.io/cyber_handbook/.
 
-Para usar un subdominio, cambiá `url` en `_config.yml` y dejá `baseurl: ""`.
+La dirección se toma de esa misma pantalla. Si cambiás el dominio, volvé a ejecutar la publicación desde la pestaña Actions.

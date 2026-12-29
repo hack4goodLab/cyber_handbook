@@ -23,10 +23,10 @@ description: >-
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
-url: "https://l1maycyberlab-dev.github.io"
+url: "https://hack4goodlab.github.io"
 
 github:
-  username: l1maycyberlab-dev
+  username: hack4goodLab
 
 twitter:
   username:
@@ -157,7 +157,7 @@ pwa:
 paginate: 10
 
 # The base URL of your site
-baseurl: "/Notes_students"
+baseurl: "/cyber_handbook"
 
 # ------------ The following options are not recommended to be modified ------------------
 
