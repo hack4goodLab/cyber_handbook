@@ -1,0 +1,4 @@
+{%- assign c = site.data.cursos[page.curso] -%}
+<div class="h4g-grid">
+{%- for m in c.materiales -%}{% include tarjeta.html m=m c=c %}{%- endfor -%}
+</div>

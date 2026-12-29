@@ -1,0 +1,10 @@
+{%- comment -%} Arma los enlaces a cada etiqueta con su cantidad. Parámetro: grupo = tema | tipo {%- endcomment -%}
+{%- assign lista = '' | split: '' -%}
+{%- for par in site.data.cursos -%}{%- assign c = par[1] -%}
+{%- for m in c.materiales -%}{%- if include.grupo == 'tipo' -%}{%- assign lista = lista | push: m.tipo -%}{%- else -%}{%- assign lista = lista | concat: m.etiquetas -%}{%- endif -%}{%- endfor -%}
+{%- for i in c.infografias -%}{%- if include.grupo == 'tipo' -%}{%- assign lista = lista | push: 'Infografía' -%}{%- else -%}{%- assign lista = lista | concat: i.etiquetas -%}{%- endif -%}{%- endfor -%}
+{%- endfor -%}
+{%- assign unicas = lista | uniq | sort_natural -%}
+{%- for e in unicas -%}{%- assign n = 0 -%}{%- for x in lista -%}{%- if x == e -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign s = e | slugify: 'latin' -%}<a class="h4g-chip" href="{{ '/etiquetas/' | append: '#' | append: s | relative_url }}" {% if include.ids %} id="{{ s }}"{% endif %} data-f="{{ s }}"{% if include.oculto %} tabindex="-1"{% endif %}>{{ e }} <b>{{ n }}</b></a>
+{% endfor -%}

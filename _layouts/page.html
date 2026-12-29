@@ -1,0 +1,31 @@
+---
+layout: default
+panel_includes:
+  - panel-secciones
+---
+{% include lang.html %}
+{% assign tab_key = page.title | downcase %}
+<article class="px-1">
+  {% assign curso = site.data.cursos[page.curso] %}
+  <header class="h4g-cab{% if page.tono %} {{ page.tono }}{% endif %}">
+    {% if page.curso %}<img
+      class="h4g-banner" src="{{ curso.banner | relative_url }}" alt="{{ curso.banner_alt }}" width="1600" height="640">{% endif %}
+    <div class="h4g-cab-t">
+      {% case page.tono %}
+        {% when 'lila' %}{% include el.html f='curvas-c-crema' c='c1' %}{% include el.html f='rayos-verde' c='c2' %}
+        {% when 'verde' %}{% include el.html f='ovalos-lila' c='c1' %}
+        {% else %}{% include el.html f='curvas-b-verde' c='c1' %}{% include el.html f='destello-lila' c='c3' %}
+      {% endcase %}
+      {% if page.curso %}<p class="h4g-kicker">/ {{ curso.periodo }} .</p>{% endif %}
+      <h1 class="dynamic-title">{{ site.data.locales[lang].tabs[tab_key] | default: page.title }}</h1>
+      {% if page.curso %}<p>{{ curso.resumen }}</p>{% elsif page.bajada %}<p>{{ page.bajada }}</p>{% endif %}
+      {% if page.secciones %}
+        <nav class="h4g-indice" aria-label="Secciones">
+          {% for s in page.secciones %}<a href="#{{ s.id }}">{{ s.nombre }}</a>{% endfor %}
+        </nav>
+      {% endif %}
+    </div>
+  </header>
+  <div class="content">{{ content }}</div>
+  {% include cierre.html %}
+</article>

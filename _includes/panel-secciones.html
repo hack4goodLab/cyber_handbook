@@ -1,0 +1,8 @@
+{% if page.secciones %}
+  <section class="h4g-panel position-sticky">
+    <h2 class="panel-heading">En esta página</h2>
+    <ul class="list-unstyled mt-2">
+      {% for s in page.secciones %}<li><a href="#{{ s.id }}">{{ s.nombre }}</a></li>{% endfor %}
+    </ul>
+  </section>
+{% endif %}

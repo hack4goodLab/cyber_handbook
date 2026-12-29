@@ -1,0 +1,12 @@
+<div class="h4g-explorador">
+<div class="h4g-filtros" role="group" aria-label="Filtrar por tema"><span class="h4g-kicker">Tema</span><a class="h4g-chip activa" id="todo" href="#todo" data-f="">todo</a>
+{% include todas-etiquetas.html grupo='tema' ids=true %}</div>
+<div class="h4g-filtros h4g-filtros-tipo" role="group" aria-label="Filtrar por tipo"><span class="h4g-kicker">Tipo</span>{% include todas-etiquetas.html grupo='tipo' ids=true %}</div>
+<p class="h4g-resultado" aria-live="polite"></p>
+<div class="h4g-grid">
+{%- for par in site.data.cursos -%}{%- assign c = par[1] -%}
+{%- for m in c.materiales -%}{% include tarjeta.html m=m c=c %}{%- endfor -%}
+{%- for m in c.infografias -%}{% include tarjeta.html m=m c=c infografia=true %}{%- endfor -%}
+{%- endfor -%}
+</div>
+</div>

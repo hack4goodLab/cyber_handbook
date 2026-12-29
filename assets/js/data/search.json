@@ -1,0 +1,10 @@
+---
+layout: compress
+---
+[
+{% for par in site.data.cursos %}{% assign c = par[1] %}
+{% for m in c.materiales %}{"title": {{ m.titulo | jsonify }}, "url": {{ c.url | append: '#materiales' | relative_url | jsonify }}, "categories": {{ c.nombre | jsonify }}, "tags": {{ m.etiquetas | join: ', ' | prepend: ', ' | prepend: m.tipo | jsonify }}, "content": {{ m.detalle | jsonify }}},{% endfor %}
+{% for i in c.infografias %}{"title": {{ i.titulo | jsonify }}, "url": {{ c.url | append: '#infografias' | relative_url | jsonify }}, "categories": {{ c.nombre | jsonify }}, "tags": {{ i.etiquetas | join: ', ' | prepend: 'Infografía, ' | jsonify }}, "content": {{ i.alt | jsonify }}},{% endfor %}
+{% endfor %}
+{% for t in site.tabs %}{"title": {{ t.title | jsonify }}, "url": {{ t.url | relative_url | jsonify }}, "categories": "", "tags": "", "content": {{ t.content | markdownify | strip_html | strip_newlines | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+]

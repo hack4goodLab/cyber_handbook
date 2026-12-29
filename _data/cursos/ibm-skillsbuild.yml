@@ -1,0 +1,79 @@
+# Datos del curso HACK4GOOD X IBM SkillsBuild.
+# etiquetas: los temas de cada material. Alimentan los filtros de la página Etiquetas.
+# Para sumar material: copiá un bloque, cambiá los textos y subí el archivo a assets/cursos/ibm-skillsbuild/
+orden: 1
+nombre: HACK4GOOD X IBM SkillsBuild
+url: /ibm-skillsbuild/
+periodo: Q3 2026
+resumen: Clases, presentaciones, infografías y plantillas del curso de ciberseguridad, más CyberRSS, la biblioteca de fuentes para seguir aprendiendo.
+banner: /assets/cursos/ibm-skillsbuild/img/banner.webp
+banner_alt: Banner de H4G/CLUB en colaboración con IBM SkillsBuild
+carpeta: /assets/cursos/ibm-skillsbuild
+
+materiales:
+  - titulo: Ataques a la cadena de suministro, ¿qué son?
+    detalle: El caso SolarWinds paso a paso, en una infografía.
+    tipo: Infografía
+    archivo: ataques-a-la-cadena-de-suministro
+    etiquetas: [cadena de suministro, malware, incidentes]
+  - titulo: Cifrado clásico y cuántico
+    detalle: De César al ransomware, y de ahí a las computadoras cuánticas.
+    tipo: Presentación
+    archivo: cifrado-clasico-y-cuantico
+    etiquetas: [cifrado, cuántica, ransomware]
+  - titulo: IA aplicada a la ciberseguridad 2026
+    detalle: Red Team, Blue Team, análisis forense y malware, con ARTEX como caso de estudio.
+    tipo: Presentación
+    archivo: ia-aplicada-a-la-ciberseguridad-2026
+    etiquetas: [inteligencia artificial, red team, blue team, forense]
+  - titulo: Informe de incidente SOC
+    detalle: Ejemplo en borrador sobre un caso de práctica.
+    tipo: Ejemplo
+    archivo: ejemplo-informe-de-incidente-soc
+    etiquetas: [soc, incidentes]
+  - titulo: Cadena de custodia
+    detalle: Ejemplo en borrador sobre un caso de práctica.
+    tipo: Ejemplo
+    archivo: ejemplo-cadena-de-custodia
+    etiquetas: [forense, incidentes]
+  - titulo: Plantilla de cadena de custodia
+    detalle: Tres hojas listas para completar.
+    tipo: Plantilla
+    archivo: plantilla-cadena-de-custodia
+    descarga: true # único PDF que se puede bajar, para completarlo
+    etiquetas: [forense, incidentes]
+  - titulo: Cadena de custodia vs. incidente
+    detalle: Qué responde cada documento y cuándo hace falta.
+    tipo: Comparativa
+    archivo: cadena-de-custodia-vs-incidente
+    etiquetas: [forense, incidentes]
+
+infografias:
+  - titulo: De Internet a la LAN, capa por capa
+    archivo: arquitectura-de-seguridad
+    etiquetas: [redes, firewall, blue team]
+    alt: Arquitectura de seguridad desde Internet hasta la red interna, con firewall, WAF, VIP, DMZ y firewall interno, y qué mira el analista en cada capa.
+  - titulo: Capas de ciberseguridad
+    archivo: capas-de-ciberseguridad
+    etiquetas: [fundamentos, blue team, firewall]
+    alt: Modelo de cebolla con siete capas, usuario, antimalware, EDR, XDR, firewall, DMZ y SIEM más SOAR, con ejemplos de productos.
+  - titulo: ¿En qué se diferencian?
+    archivo: en-que-se-diferencian
+    etiquetas: [fundamentos, blue team, soc]
+    alt: Comparación de DMZ, EDR, XDR, firewall, antivirus, SIEM y SOAR, qué es cada uno, para qué sirve y ejemplos.
+  - titulo: Firewall, NGFW, IPS y WAF
+    archivo: firewall-ngfw-ips-waf
+    etiquetas: [redes, firewall]
+    alt: Qué mira cada control de red, qué puede bloquear y su relación con los modelos OSI y TCP/IP.
+  - titulo: Cifrado simétrico y asimétrico
+    archivo: cifrado-simetrico-asimetrico
+    etiquetas: [fundamentos, cifrado]
+    alt: Diferencias entre cifrar con una clave secreta compartida y cifrar con un par de claves pública y privada.
+  - titulo: "Demo en Ubuntu: contraseñas y cifrado"
+    archivo: demo-ubuntu-cifrado
+    etiquetas: [cifrado, linux, práctica]
+    alt: Seis pasos para generar una contraseña con OpenSSL y usarla para cifrar y descifrar un archivo de práctica.
+  - titulo: "Alerta de ransomware: quién hace qué"
+    archivo: respuesta-ransomware
+    etiquetas: [ransomware, soc, incidentes]
+    alt: Esquema del SOC ante una alerta de ransomware, con SIEM y SOAR, contención del equipo afectado y análisis forense.

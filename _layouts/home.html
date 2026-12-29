@@ -1,0 +1,61 @@
+---
+layout: default
+panel_includes:
+  - panel-etiquetas
+---
+{% assign cursos = '' | split: '' %}
+{% for c in site.data.cursos %}{% assign cursos = cursos | push: c[1] %}{% endfor %}
+{% assign cursos = cursos | sort: 'orden' | reverse %}
+<div class="px-1">
+  <section class="h4g-hero">
+    {% include el.html f='curvas-b-verde' c='e1' %}{% include el.html f='galaxia-lila' c='e2' %}
+    <div class="h4g-hero-t">
+      <img
+        class="h4g-marca claro" src="{{ '/assets/img/marca/hack4good-color.webp' | relative_url }}" alt="HACK4GOOD"><img
+        class="h4g-marca oscuro" src="{{ '/assets/img/marca/hack4good-club.webp' | relative_url }}" alt="HACK4GOOD/CLUB">
+      <h1>En HACK4GOOD estamos comprometidos <em>con la comunidad</em></h1>
+      <p>Acá vas a encontrar el material de los distintos cursos que HACK4GOOD y sus colaboradores dieron a la comunidad. Es libre: abrilo, leelo como un libro y compartilo.</p>
+      <p class="h4g-botones"><a class="h4g-boton" href="#cursos">Ver los cursos</a><a class="h4g-boton azul" href="{{ '/etiquetas/' | relative_url }}">Buscar por etiqueta</a></p>
+    </div>
+    <div class="h4g-cuadro">
+      {% include el.html f='curvas-a-lila' c='q1' %}{% include el.html f='rayos-verde' c='q2' %}{% include el.html f='curvas-c-azul' c='q3' %}
+      <div class="h4g-cuadro-t">
+        <h2>Qué hay acá</h2>
+        <ul>
+          <li><a href="{{ '/etiquetas/#presentacion' | relative_url }}">/ presentaciones</a></li>
+          <li><a href="{{ '/etiquetas/#infografia' | relative_url }}">/ infografías</a></li>
+          <li><a href="{{ '/etiquetas/#plantilla' | relative_url }}">/ plantillas</a></li>
+          <li><a href="{{ '/etiquetas/#ejemplo' | relative_url }}">/ ejemplos</a></li>
+          <li><a href="{{ '/etiquetas/#comparativa' | relative_url }}">/ comparativas</a></li>
+        </ul>
+      </div>
+      {% include sello.html %}
+    </div>
+  </section>
+
+  <div class="h4g-cinta"><div>{% include todas-etiquetas.html grupo='tema' %}<span aria-hidden="true">{% include todas-etiquetas.html grupo='tema' oculto=true %}</span></div></div>
+
+  <h2 class="h4g-sub" id="cursos">Cursos</h2>
+  <div class="h4g-cursos">
+    {% for c in cursos %}
+      <a class="h4g-curso" href="{{ c.url | relative_url }}">
+        <span class="h4g-curso-img"><img
+          src="{{ c.banner | relative_url }}" alt="{{ c.banner_alt }}" width="1600" height="640"></span>
+        <div>
+          <p class="h4g-kicker">/ {{ c.periodo }} .</p>
+          <h3>{{ c.nombre }}</h3>
+          <p>{{ c.resumen }}</p>
+          <p class="h4g-cuenta"><b>{{ c.materiales.size }}</b> documentos <b>{{ c.infografias.size }}</b> infografías <span class="h4g-boton">Entrar al curso</span></p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <h2 class="h4g-sub">¿Por dónde <em>empezar?</em></h2>
+  <div class="h4g-caminos">
+    <a class="azul" href="{{ '/etiquetas/#fundamentos' | relative_url }}">{% include el.html f='ovalos-crema' c='o' %}<strong>Learn</strong><span>Los fundamentos: capas de seguridad, cifrado y para qué sirve cada herramienta.</span></a>
+    <a class="verde" href="{{ '/etiquetas/#inteligencia-artificial' | relative_url }}">{% include el.html f='galaxia-lila' c='o' %}<strong>Think</strong><span>Mirá cómo cambia el trabajo del Red Team y del Blue Team con la IA.</span></a>
+    <a class="lila" href="{{ '/etiquetas/#incidentes' | relative_url }}">{% include el.html f='rayos-crema' c='o' %}<strong>Protect</strong><span>Qué hacer ante un incidente: informes, cadena de custodia y plantillas.</span></a>
+  </div>
+  {% include cierre.html %}
+</div>
